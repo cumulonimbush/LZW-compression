@@ -1,27 +1,21 @@
 import csv
 
 # LZW Compression for Level 1
-# Compresses the input text "ABRACADABRA" and saves the step-by-step
-# --------------------------------------------------------------------------
-
+# Compresses the input text "ABRACADABRA"
 def compress(uncompressed_data):
-    # build the initial dictionary by mapping the characters in the extended
-    # ASCII table to their indexes
     dict_size = 256
     dictionary = {chr(i): i for i in range(dict_size)}
 
-    # list to store the rows of the table for CSV output
     table_rows = []
 
-    # perform the LZW compression algorithm
-    w = ''  # initialize a variable to store the current sequence
-    result = []  # initialize a list to store the encoded values to output
+    # the LZW compression
+    w = '' 
+    result = [] 
 
-    # iterate over each character in the input data
+    # iteration
     for k in uncompressed_data:
         wk = w + k
-        if wk in dictionary:  # if wk exists in the dictionary
-            # record the row with no output (wk found in dictionary)
+        if wk in dictionary:  # check for wk
             table_rows.append({
                 'w': w if w != '' else 'NIL',
                 'k': k,
@@ -29,11 +23,10 @@ def compress(uncompressed_data):
                 'Index': '',
                 'Symbol': ''
             })
-            w = wk  # update the sequence by adding the current item
+            w = wk  #add the current item
         else:  # wk is not in the dictionary
             # add the code for w to the result list
             result.append(dictionary[w])
-            # record the row with the output, new index, and new symbol
             table_rows.append({
                 'w': w,
                 'k': k,
@@ -41,12 +34,11 @@ def compress(uncompressed_data):
                 'Index': dict_size,
                 'Symbol': wk
             })
-            # add wk (the new sequence) to the dictionary
+            # add wk to the dictionary
             dictionary[wk] = dict_size
             dict_size += 1
-            # reset w to the current character
+            # reset w
             w = k
-
     # add the code for the remaining sequence
     if w:
         result.append(dictionary[w])
@@ -72,7 +64,7 @@ def save_table_to_csv(table_rows, csv_filename):
     print(f"Compression table saved to {csv_filename}")
 
 
-# Main execution
+# Main
 if __name__ == '__main__':
     input_text = "ABRACADABRA"
     print(f"Input String: {input_text}")
@@ -88,7 +80,7 @@ if __name__ == '__main__':
     print(f"Compressed Output (integer codes): {compressed_codes}")
     print()
 
-    # Print the table to the console as well
+    #Print the table to the console
     print(f"{'w':<10} {'k':<5} {'Output':<10} {'Index':<10} {'Symbol':<10}")
     print('-' * 45)
     for row in table_rows:
