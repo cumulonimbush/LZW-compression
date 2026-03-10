@@ -142,7 +142,7 @@ def decompress_image(compressed_path, output_image_path):
 
 
 def compare_images(original_path, restored_path):
-    """Compare the original and restored images pixel-by-pixel."""
+    #Compare the original and restored images pixel-by-pixel
     original = Image.open(original_path)
     if original.mode != 'L':
         original = original.convert('L')
@@ -161,11 +161,11 @@ def compare_images(original_path, restored_path):
 if __name__ == '__main__':
     current_directory = os.path.dirname(os.path.realpath(__file__))
     project_root = os.path.dirname(current_directory)
-    # Paths
+    #Paths
     original_image = os.path.join(project_root, 'test_files', 'small_image_grayscale.bmp')
     compressed_bin = os.path.join(current_directory, 'small_image_grayscale_compressed.bin')
     restored_image = os.path.join(current_directory, 'small_image_grayscale_restored.bmp')
-    # Decompress
+    #Decompress
     decompress_image(compressed_bin, restored_image)
     # Compare original and restored images
     compare_images(original_image, restored_image)
