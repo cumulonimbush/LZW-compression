@@ -131,7 +131,7 @@ def compare_images(original_path, restored_path):
 if __name__ == '__main__':
     current_directory = os.path.dirname(os.path.realpath(__file__))
     project_root = os.path.dirname(current_directory)
-    #Paths
+    ##test paths
     original_image = os.path.join(project_root, 'test_files', 'small_image.bmp')
     compressed_bin = os.path.join(current_directory, 'small_image_compressed.bin')
     restored_image = os.path.join(current_directory, 'small_image_restored.bmp')
@@ -139,3 +139,13 @@ if __name__ == '__main__':
     decompress_image(compressed_bin, restored_image)
     #Compare original and restored images
     compare_images(original_image, restored_image)
+
+    print()
+
+    original_image_big = os.path.join(project_root, 'test_files', 'big_image.bmp')
+    compressed_bin_big = os.path.join(current_directory, 'big_image_compressed.bin')
+    restored_image_big = os.path.join(current_directory, 'big_image_restored.bmp')
+    #Decompress
+    decompress_image(compressed_bin_big, restored_image_big)
+    #Compare original and restored images
+    compare_images(original_image_big, restored_image_big)

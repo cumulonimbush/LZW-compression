@@ -204,7 +204,13 @@ def compress_image(image_path, output_path):
 if __name__ == '__main__':
     current_directory = os.path.dirname(os.path.realpath(__file__))
     project_root = os.path.dirname(current_directory)
-    #test image (color)
+    #test paths
     input_image = os.path.join(project_root, 'test_files', 'small_image.bmp')
     output_bin = os.path.join(current_directory, 'small_image_compressed.bin')
     compress_image(input_image, output_bin)
+
+    print()
+
+    input_image_big = os.path.join(project_root, 'test_files', 'big_image.bmp')
+    output_bin_big = os.path.join(current_directory, 'big_image_compressed.bin')
+    compress_image(input_image_big, output_bin_big)
