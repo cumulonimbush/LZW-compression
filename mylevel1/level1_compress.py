@@ -1,7 +1,7 @@
 import csv
 
-# LZW Compression for Level 1
-# Compresses the input text "ABRACADABRA"
+#LZW Compression for Level 1
+#Compresses the input text "ABRACADABRA"
 def compress(uncompressed_data):
     dict_size = 256
     dictionary = {chr(i): i for i in range(dict_size)}

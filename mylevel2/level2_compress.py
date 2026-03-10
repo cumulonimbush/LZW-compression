@@ -103,7 +103,7 @@ def pad_encoded_data(encoded_data):
 
 
 def get_byte_array(padded_encoded_data):
-    """Convert a padded binary string into a bytearray."""
+    #Convert padded binary string into bytearray
     if len(padded_encoded_data) % 8 != 0:
         print('The compressed data is not padded properly!')
         exit(0)
